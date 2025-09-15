@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>オーダーメイドボードゲーム駒制作 | Resource Empire Custom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f5f5f5" width="1200" height="800"/><circle cx="300" cy="200" r="60" fill="%23e0e0e0"/><rect x="350" y="160" width="80" height="80" fill="%23d0d0d0"/><polygon points="500,140 580,180 580,260 500,300 420,260 420,180" fill="%23c0c0c0"/><circle cx="700" cy="230" r="50" fill="%23b0b0b0"/><rect x="800" y="180" width="100" height="100" fill="%23a0a0a0"/><text x="600" y="500" font-size="48" fill="%23666" text-anchor="middle" font-family="sans-serif">Board Game Tokens</text></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+
+        .intro-section {
+            background: #fafafa;
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .feature-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .products-section {
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .product-card {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-specs {
+            background: white;
+            border-radius: 4px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .testimonial-section {
+            background: #f8f8f8;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .guide-section {
+            background: white;
+        }
+
+        .guide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .guide-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .guide-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #999;
+        }
+
+        .cta-section {
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #333;
+            padding: 15px 40px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .step-number {
+            background: #333;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .step-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .pricing-section {
+            background: #f8f8f8;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #333;
+            transform: scale(1.05);
+        }
+
+        .pricing-header {
+            margin-bottom: 30px;
+        }
+
+        .pricing-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .pricing-unit {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .pricing-features {
+            text-align: left;
+        }
+
+        .pricing-feature {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+        }
+
+        .pricing-feature:last-child {
+            border-bottom: none;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            margin-top: 60px;
+        }
+
+        .order-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #333;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .submit-button:hover {
+            background: #1a1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .order-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">オーダーメイド駒制作</h1>
+            <p class="hero-subtitle">世界に一つだけのボードゲーム駒をお作りします</p>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section section">
+        <div class="container">
+            <h2 class="section-title">オーダーメイド駒制作について</h2>
+            <div class="intro-content">
+                <p class="intro-text">
+                    あなたのゲームアイデアを形にする、完全オーダーメイドのボードゲーム駒制作サービスです。
+                    デザインから素材選択、製造まで、すべてお客様のご要望に合わせてカスタマイズいたします。
+                </p>
+                <p class="intro-text">
+                    プロトタイプから商品化まで、小ロットから大量生産まで対応。
+                    あなただけのオリジナルボードゲーム駒で、特別なゲーム体験を実現しましょう。
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">完全カスタムデザイン</h3>
+                    <p class="feature-description">お客様のアイデアを元に、専門デザイナーが一から設計。形状、色彩、質感まで細部にこだわったオリジナル駒を制作します。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏭</div>
+                    <h3 class="feature-title">高品質製造</h3>
+                    <p class="feature-description">木材、樹脂、金属など多様な素材に対応。3Dプリンティングから伝統的な木工技術まで、最適な製法を選択します。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">スピード対応</h3>
+                    <p class="feature-description">プロトタイプは最短1週間、本格製造も4-6週間で納品。急ぎのプロジェクトにも柔軟に対応いたします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section section">
+        <div class="container">
+            <h2 class="section-title">制作可能な駒タイプ</h2>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🌾</div>
+                    <h3 class="product-title">資源駒</h3>
+                    <p class="product-description">ゲームの基本となる資源を表現する駒。多様な形状と素材で、ゲームの世界観を演出します。</p>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>素材</span>
+                            <span>木材・樹脂・金属</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>サイズ</span>
+                            <span>5mm-50mm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>最小ロット</span>
+                            <span>10個〜</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🪵</div>
+                    <h3 class="product-title">キャラクター駒</h3>
+                    <p class="product-description">プレイヤーの分身となるユニーク駒。細部まで作り込んだ造形で、ゲームへの没入感を高めます。</p>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>素材</span>
+                            <span>樹脂・金属</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>サイズ</span>
+                            <span>15mm-80mm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>最小ロット</span>
+                            <span>5個〜</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🪨</div>
+                    <h3 class="product-title">建物・地形駒</h3>
+                    <p class="product-description">ゲームボード上の建物や地形を表現。立体的な造形でゲーム世界をリアルに再現します。</p>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>素材</span>
+                            <span>樹脂・木材</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>サイズ</span>
+                            <span>10mm-100mm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>最小ロット</span>
+                            <span>3個〜</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🪙</div>
+                    <h3 class="product-title">特殊効果駒</h3>
+                    <p class="product-description">光る、動く、音が出るなど特殊機能を持つ駒。ゲームの演出効果を劇的に向上させます。</p>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>素材</span>
+                            <span>電子部品内蔵</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>サイズ</span>
+                            <span>20mm-60mm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>最小ロット</span>
+                            <span>10個〜</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">📚</div>
+                    <h3 class="product-title">カスタムダイス</h3>
+                    <p class="product-description">オリジナル図柄・形状のダイス。ゲーム専用の特別な仕様で、独自性を演出します。</p>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span>素材</span>
+                            <span>樹脂・木材・金属</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>サイズ</span>
+                            <span>8mm-30mm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span>最小ロット</span>
+                            <span>20個〜</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section section">
+        <div class="container">
+            <h2 class="section-title">オーダーメイドプロセス</h2>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3 class="step-title">ヒアリング</h3>
+                        <p class="step-description">お客様のアイデアやコンセプトをお聞かせいただき、ゲームの世界観や求める機能を理解します。</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3 class="step-title">デザイン提案</h3>
+                        <p class="step-description">専門デザイナーがコンセプトを元に初期デザインを作成。複数案をご提示し、お客様と一緒に最適なデザインを選定します。</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3 class="step-title">プロトタイプ作成</h3>
+                        <p class="step-description">3Dプリンターや手作業でプロトタイプを作成。実際に手に取って確認いただき、細かな調整を行います。</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3 class="step-title">本格製造</h3>
+                        <p class="step-description">承認いただいたデザインで本格的な製造を開始。品質管理を徒底し、納期通りにお届けいたします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section section">
+        <div class="container">
+            <h2 class="section-title">料金・納期</h2>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">プロトタイプ</h3>
+                        <div class="pricing-price">¥5,000〜</div>
+                        <p class="pricing-unit">最初の1個</p>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">デザイン費込み</div>
+                        <div class="pricing-feature">納期：1週間</div>
+                        <div class="pricing-feature">3Dプリント製</div>
+                        <div class="pricing-feature">修正回数：3回まで</div>
+                    </div>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">小ロット製造</h3>
+                        <div class="pricing-price">¥1,200〜</div>
+                        <p class="pricing-unit">1個あたり（10-100個）</p>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">プロトタイプ費別途</div>
+                        <div class="pricing-feature">納期：2-3週間</div>
+                        <div class="pricing-feature">高品質樹脂製</div>
+                        <div class="pricing-feature">特殊加工対応</div>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">大量生産</h3>
+                        <div class="pricing-price">¥800〜</div>
+                        <p class="pricing-unit">1個あたり（100個以上）</p>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">金型作成費別途</div>
+                        <div class="pricing-feature">納期：4-6週間</div>
+                        <div class="pricing-feature">射出成形製</div>
+                        <div class="pricing-feature">品質保証付き</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonial-section section">
+        <div class="container">
+            <h2 class="section-title">お客様の声</h2>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        「オリジナルゲームのアイデアを完璧に形にしていただきました。
+                        デザインから製造まで、細かい要望にも丁寧に対応していただき、プロフェッショナルな仕上がりに大変満足しています。」
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>田中 太郎</h4>
+                            <p>ゲームデザイナー</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        「クラウドファンディング用の駒を依頼しましたが、サンプルで送っていただいた駒のクオリティの高さに驚きました。
+                        納期も守っていただき、おかげさまでプロジェクトが成功しました。」
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>佐藤 花子</h4>
+                            <p>ゲームクリエイター</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        「スタートアップで製作したボードゲームの駒が、こちらの期待を大きく上回る仕上がりでした。
+                        特に特殊効果駒のギミックは、プレイヤーから大絶賛で、商品化が大成功しました。」
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>山田 一郎</h4>
+                            <p>スタートアップCEO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Guide Section -->
+    <section class="guide-section section">
+        <div class="container">
+            <h2 class="section-title">お問い合わせフォーム</h2>
+
+            <div class="contact-form">
+                <form class="order-form">
+                    <div class="form-group">
+                        <label for="name">お名前 *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">メールアドレス *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">電話番号</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-type">プロジェクトタイプ *</label>
+                        <select id="project-type" name="project-type" required>
+                            <option value="">選択してください</option>
+                            <option value="prototype">プロトタイプ作成</option>
+                            <option value="small-batch">小ロット製造（10-100個）</option>
+                            <option value="mass-production">大量生産（100個以上）</option>
+                            <option value="consultation">相談のみ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">数量（おおよそ）</label>
+                        <input type="number" id="quantity" name="quantity" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deadline">希望納期</label>
+                        <input type="date" id="deadline" name="deadline">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">プロジェクト詳細 *</label>
+                        <textarea id="description" name="description" rows="6" placeholder="ゲームのコンセプト、駒の種類、デザインのイメージなど、できるだけ詳しくお書きください。" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">予算範囲</label>
+                        <select id="budget" name="budget">
+                            <option value="">選択してください</option>
+                            <option value="under-50k">5万円未満</option>
+                            <option value="50k-100k">5-10万円</option>
+                            <option value="100k-300k">10-30万円</option>
+                            <option value="300k-500k">30-50万円</option>
+                            <option value="over-500k">50万円以上</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-button">お問い合わせを送信</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section">
+        <div class="container">
+            <h2 class="cta-title">あなたのアイデアを形にしませんか？</h2>
+            <p class="cta-text">オリジナルボードゲーム駒の制作で、あなただけの特別なゲーム体験を実現しましょう。</p>
+            <a href="#contact-form" class="cta-button">無料相談を依頼する</a>
+        </div>
+    </section>
+</body>
+</html>
